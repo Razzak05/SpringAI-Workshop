@@ -1,0 +1,6 @@
+2026-12-23 13:24:57.079776+05:30 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "AI_SESSION" not found (this database is empty); SQL statement:
+SELECT s.id, s.created_at, s.expires_at, s.metadata, s.event_version FROM AI_SESSION s WHERE s.id = ? [42104-252]
+2026-12-23 13:27:19.362416+05:30 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "AI_SESSION" not found (this database is empty); SQL statement:
+SELECT s.id, s.created_at, s.expires_at, s.metadata, s.event_version FROM AI_SESSION s WHERE s.id = ? [42104-252]
