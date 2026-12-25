@@ -1,0 +1,15 @@
+
+PostgreSQL Database
+
+PostgreSQL is an open-source relational database.
+
+It supports SQL queries, transactions, indexes,
+constraints and JSON data types.
+
+PostgreSQL also supports extensions such as pgvector.
+
+The pgvector extension allows PostgreSQL to store
+and search numerical embedding vectors.
+
+Spring Boot applications can connect to PostgreSQL
+using Spring Data JPA or JDBC.

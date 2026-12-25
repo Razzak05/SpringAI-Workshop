@@ -13,15 +13,12 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 public class ChatConfig {
 
-    @Bean
-    public ChatClient chatClient(
-            ChatModel chatModel,
-            SessionService sessionService) {
+    @Bean("memoryChatClient")
+    public ChatClient chatClient(ChatModel chatModel, SessionService sessionService) {
 
         return ChatClient.builder(chatModel)
                 .defaultAdvisors(SessionAdvisors.builder(sessionService)
-                                .compaction(new TurnCountTrigger(20),
-                                        WindowCompactionStrategy.builder()
+                                .compaction(new TurnCountTrigger(20), WindowCompactionStrategy.builder()
                                                 .lastTurns(10)
                                                 .build())
                                 .build())

@@ -1,0 +1,58 @@
+Spring Boot Guide
+=================
+
+1. Overview
+Spring Boot is an opinionated framework built on top of the Spring Framework
+that simplifies creating standalone, production-ready Java applications. It
+provides auto-configuration, starter dependencies, embedded servers (such as
+Tomcat), and externalized configuration so teams spend less time on boilerplate
+XML or Java setup.
+
+2. Project Structure
+A standard Maven project follows this layout:
+- src/main/java/...        Application entry point, controllers, services,
+                           repositories, and configuration classes.
+- src/main/resources/      application.properties or application.yml, static
+                           assets, templates, and SQL/migration scripts.
+- src/test/java/...        Unit and integration tests using JUnit and Spring
+                           Boot Test.
+
+3. Dependency Injection and Configuration
+- Annotate the main class with @SpringBootApplication (combines
+  @Configuration, @EnableAutoConfiguration, and @ComponentScan).
+- Use @Component, @Service, @Repository, and @Controller for managed beans.
+- Prefer constructor injection over field injection for immutability and
+  easier unit testing.
+- Use @Configuration and @Bean when wiring third-party classes or custom
+  clients.
+- Keep environment-specific settings in application.properties, YAML files,
+  environment variables, or Spring profiles (application-dev.properties,
+  application-prod.properties).
+
+4. Building REST APIs
+- Use @RestController and @RequestMapping / @GetMapping / @PostMapping to
+  expose HTTP endpoints.
+- Validate incoming request bodies with Jakarta Validation annotations
+  (@NotBlank, @Email, @Min) and @Valid.
+- Handle errors consistently with @ControllerAdvice and @ExceptionHandler.
+- Return appropriate HTTP status codes (200 OK, 201 Created, 400 Bad Request,
+  404 Not Found).
+
+5. Data Access and Transactions
+- Use Spring Data JPA repositories extending JpaRepository for CRUD queries,
+  pagination, and derived query methods.
+- Manage schema changes with Flyway or Liquibase migrations instead of
+  relying on ddl-auto=update in production.
+- Annotate write operations with @Transactional so rollbacks occur on
+  failures.
+
+6. Security and Actuator
+- Spring Security handles authentication, authorization, password hashing
+  (BCryptPasswordEncoder), and filter chains.
+- Spring Boot Actuator exposes operational endpoints such as /actuator/health
+  and /actuator/info for monitoring and readiness checks.
+
+7. Testing
+- Use @WebMvcTest for lightweight controller slice tests with MockMvc.
+- Use @DataJpaTest for repository and SQL mapping checks.
+- Use @SpringBootTest for end-to-end context loading and integration tests.
