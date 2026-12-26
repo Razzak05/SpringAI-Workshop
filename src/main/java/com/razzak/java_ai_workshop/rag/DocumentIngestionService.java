@@ -11,10 +11,7 @@ import org.springframework.core.io.support.ResourcePatternResolver;
 import org.springframework.stereotype.Service;
 
 import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
-import java.util.UUID;
+import java.util.*;
 
 @Service
 public class DocumentIngestionService {
@@ -93,11 +90,15 @@ public class DocumentIngestionService {
     }
 
     private List<Document> withDeterministicIds(List<Document> chunks) {
+        Map<String, Integer> perSourceIndex = new HashMap<>();
         List<Document> keyed = new ArrayList<>(chunks.size());
-        for (int i = 0; i < chunks.size(); i++) {
-            Document chunk = chunks.get(i);
+
+        for (Document chunk : chunks) {
             String source = String.valueOf(chunk.getMetadata().getOrDefault("source", "unknown"));
-            String rawKey = source + ":" + i + ":" + chunk.getText();
+            int chunkIndex = perSourceIndex.merge(source, 0, (prev, ignored) -> prev + 1);
+            chunk.getMetadata().put("chunk_index", chunkIndex);
+
+            String rawKey = source + ":" + chunkIndex;
             String id = UUID.nameUUIDFromBytes(rawKey.getBytes(StandardCharsets.UTF_8)).toString();
             keyed.add(new Document(id, chunk.getText(), chunk.getMetadata()));
         }

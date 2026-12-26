@@ -7,8 +7,22 @@ import org.springframework.ai.vectorstore.filter.FilterExpressionBuilder;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Service;
 
+import java.util.Map;
+
 @Service
 public class RagService {
+
+    private static final String SYSTEM_PROMPT = """
+            You are a helpful assistant.
+
+            Answer questions using the provided context.
+
+            If the context does not contain the answer,
+            clearly state that you don't have enough
+            information to answer.
+
+            Do not invent facts.
+            """;
 
     private final ChatClient chatClient;
     private final RetrievalAugmentationAdvisor retrievalAdvisor;
@@ -23,17 +37,7 @@ public class RagService {
 
         return chatClient.prompt()
                 .advisors(retrievalAdvisor)
-                .system("""
-                        You are a helpful assistant.
-                        
-                        Answer questions using the provided context.
-                        
-                        If the context does not contain the answer,
-                        clearly stat that you don't have enough 
-                        information to answer.
-                        
-                        Do not invent facts.
-                        """)
+                .system(SYSTEM_PROMPT)
                 .user(question)
                 .call()
                 .content();
@@ -47,18 +51,13 @@ public class RagService {
                 .build();
 
         return chatClient.prompt()
-                .advisors(retrievalAdvisor)
-                .advisors(advisor -> advisor.param(
-                        VectorStoreDocumentRetriever.FILTER_EXPRESSION,
-                        filterExpression
-                ))
-                .system("""
-                        Answer using the provided context.
-                        If the context does not contain the answer,
-                        clearly state that you don't have enough
-                        information to answer.
-                        Do not invent facts.
-                        """)
+                .advisors(a -> a
+                        .advisors(retrievalAdvisor)
+                        .params(Map.of(
+                                VectorStoreDocumentRetriever.FILTER_EXPRESSION,
+                                filterExpression
+                        )))
+                .system(SYSTEM_PROMPT)
                 .user(question)
                 .call()
                 .content();

@@ -5,9 +5,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.util.List;
-import java.util.Map;
-
 @RestController
 @RequestMapping("/rag")
 public class RagController {
@@ -20,6 +17,10 @@ public class RagController {
 
     @GetMapping("/ask")
     public String askQuestion(@RequestParam String question, @RequestParam(required = false) String source){
+
+        if (question == null || question.isBlank()) {
+            throw new IllegalArgumentException("Question must not be blank.");
+        }
 
         if(source == null || source.isBlank()){
             return ragService.askQuestion(question);
