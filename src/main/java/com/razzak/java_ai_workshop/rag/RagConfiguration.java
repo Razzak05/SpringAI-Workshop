@@ -22,20 +22,24 @@ public class RagConfiguration {
             ChatClient.Builder chatClientBuilder,
             VectorStore vectorStore) {
 
+        //Rewrites the prompt into a search query using an isolated builder copy
         RewriteQueryTransformer queryTransformer = RewriteQueryTransformer.builder()
                 .chatClientBuilder(chatClientBuilder.build().mutate())
                 .build();
 
+        // Fetches top 5 chuks with similarity >= 0.50
         VectorStoreDocumentRetriever documentRetriever = VectorStoreDocumentRetriever.builder()
                 .vectorStore(vectorStore)
                 .similarityThreshold(0.50)
                 .topK(5)
                 .build();
 
+        // Merges retrieved chunks into the prompt; uses an empty-context prompt when none match
         ContextualQueryAugmenter queryAugmenter = ContextualQueryAugmenter.builder()
                 .allowEmptyContext(false)
                 .build();
 
+        // Chains rewrite -> retrieve -> augment
         return RetrievalAugmentationAdvisor.builder()
                 .queryTransformers(queryTransformer)
                 .documentRetriever(documentRetriever)
